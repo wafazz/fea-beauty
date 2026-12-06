@@ -186,7 +186,7 @@ $path = rtrim((string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), 
 <footer class="s-footer">
     <div class="s-wrap s-foot-grid">
         <div class="s-foot-brand">
-            <a class="s-logo<?= $siteLogo ? ' s-logo-only' : '' ?>" href="<?= e(url('/')) ?>"><span class="s-logo-mark" aria-hidden="true"><?php if ($siteLogo): ?><img class="s-logo-img" src="<?= e($siteLogo) ?>" alt="<?= e($appName) ?>"><?php else: ?><?= e(mb_strtoupper(mb_substr($appName, 0, 1))) ?><?php endif; ?></span><?php if (!$siteLogo): ?><span class="s-logo-text">ATLAS Nutrition - 202603286100 (003904207-K)</span><?php endif; ?></a>
+            <a class="s-logo<?= $siteLogo ? ' s-logo-only' : '' ?>" href="<?= e(url('/')) ?>"><span class="s-logo-mark" aria-hidden="true"><?php if ($siteLogo): ?><img class="s-logo-img" src="<?= e($siteLogo) ?>" alt="<?= e($appName) ?>"><?php else: ?><?= e(mb_strtoupper(mb_substr($appName, 0, 1))) ?><?php endif; ?></span><?php if (!$siteLogo): ?><span class="s-logo-text">ATLAS Nutrition<br>202603286100 (003904207-K)</span><?php endif; ?></a>
             <p>Everyday favourites, delivered to your door. Browse the collection, save what you like and check out as a guest or with an account.</p>
         </div>
         <?php if (\App\Services\Modules::enabled('newsletter')): ?>
