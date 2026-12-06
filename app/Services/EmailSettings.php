@@ -63,6 +63,12 @@ final class EmailSettings
         return Setting::get('email.reply_to', '');
     }
 
+    /** The one address that gets an email for every new order. Empty means off. */
+    public static function orderAlertTo(): string
+    {
+        return Setting::get('email.order_alert_to', '');
+    }
+
     /** @return array{on:bool, subject:string, body:string} */
     public static function template(string $kind): array
     {
@@ -85,6 +91,7 @@ final class EmailSettings
             'from_name' => self::fromName(),
             'from_email' => self::fromEmail(),
             'reply_to' => self::replyTo(),
+            'order_alert_to' => self::orderAlertTo(),
             'templates' => [
                 'verify' => self::template('verify'),
                 'order' => self::template('order'),
@@ -94,7 +101,7 @@ final class EmailSettings
     }
 
     /**
-     * @param array{enabled:string, key:string, from_name:string, from_email:string, reply_to:string, tpl:array<string,array{on?:string,subject?:string,body?:string}>} $in
+     * @param array{enabled:string, key:string, from_name:string, from_email:string, reply_to:string, order_alert_to?:string, tpl:array<string,array{on?:string,subject?:string,body?:string}>} $in
      * @return string[] error messages (empty when saved)
      */
     public static function save(array $in, int $actorId): array
@@ -103,6 +110,7 @@ final class EmailSettings
         $key = trim((string) ($in['key'] ?? ''));
         $fromEmail = trim((string) ($in['from_email'] ?? ''));
         $replyTo = trim((string) ($in['reply_to'] ?? ''));
+        $orderAlertTo = trim((string) ($in['order_alert_to'] ?? ''));
         $enabled = ($in['enabled'] ?? '') === '1';
 
         if ($key !== '' && (!str_starts_with($key, 're_') || preg_match('/\s/', $key) || strlen($key) > 200)) {
@@ -113,6 +121,9 @@ final class EmailSettings
         }
         if ($replyTo !== '' && filter_var($replyTo, FILTER_VALIDATE_EMAIL) === false) {
             $errors[] = 'The reply-to email address is not valid.';
+        }
+        if ($orderAlertTo !== '' && (\strlen($orderAlertTo) > 190 || filter_var($orderAlertTo, FILTER_VALIDATE_EMAIL) === false)) {
+            $errors[] = 'The new order alert email address is not valid.';
         }
         if ($enabled && ($key === '' && self::apiKey() === null)) {
             $errors[] = 'Enter the Resend API key before turning email on.';
@@ -140,6 +151,7 @@ final class EmailSettings
             Setting::set('email.from_email', $fromEmail);
         }
         Setting::set('email.reply_to', $replyTo);
+        Setting::set('email.order_alert_to', $orderAlertTo);
         foreach (self::KINDS as $kind) {
             Setting::set("email.on.{$kind}", ($in['tpl'][$kind]['on'] ?? '') === '1' ? '1' : '0');
             Setting::set("email.subject.{$kind}", trim((string) $in['tpl'][$kind]['subject']));

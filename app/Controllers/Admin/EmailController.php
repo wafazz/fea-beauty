@@ -56,6 +56,7 @@ final class EmailController extends Controller
             'from_name' => trim($request->str('from_name')),
             'from_email' => trim($request->str('from_email')),
             'reply_to' => trim($request->str('reply_to')),
+            'order_alert_to' => trim($request->str('order_alert_to')),
             'tpl' => $tpl,
         ], (int) Auth::user()['id']);
         if ($errors !== []) {

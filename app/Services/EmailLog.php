@@ -15,6 +15,7 @@ final class EmailLog
         'verify' => 'Sign-up confirmation',
         'reset' => 'Password reset',
         'order' => 'Order created',
+        'admin_order' => 'New order alert',
         'campaign' => 'Announcement',
         'voucher' => 'Voucher code',
         'newsletter' => 'Newsletter confirmation',
