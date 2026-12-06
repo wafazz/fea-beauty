@@ -16,7 +16,7 @@ $defaultMethod = isset($methods['cod']) ? 'cod' : (string) array_key_first($meth
 <?php endif; ?>
 
 <button type="button" class="sum-toggle" data-sum-toggle aria-expanded="false" aria-controls="co-summary">
-    <span><?= icon('bag') ?> Show order summary <?= icon('down', 'i i-sm') ?></span><strong><?= e(money($total / 100)) ?></strong>
+    <span><?= icon('bag') ?> <span data-sum-label>Show order summary</span> <?= icon('down', 'i i-sm') ?></span><strong><?= e(money($total / 100)) ?></strong>
 </button>
 
 <div class="checkout" data-checkout>
