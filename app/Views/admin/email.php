@@ -42,6 +42,21 @@ $state = $overview['enabled'] && $overview['key_set'] && $overview['from_email']
             <div class="msg-field"><label for="em-reply">Reply-to (optional)</label><input id="em-reply" name="reply_to" type="email" value="<?= e($overview['reply_to']) ?>"></div>
         </section>
 
+        <section class="msg-card msg-section" style="margin-top:1rem">
+            <div class="msg-row">
+                <div>
+                    <h2>New order alert</h2>
+                    <p class="muted">One email address that gets an email every time a new order is placed. Leave it empty to turn this off.</p>
+                </div>
+                <span class="msg-pill <?= $overview['order_alert_to'] !== '' ? 'ok' : '' ?>"><?= $overview['order_alert_to'] !== '' ? 'On' : 'Off' ?></span>
+            </div>
+            <div class="msg-field">
+                <label for="em-order-alert">Send new order emails to</label>
+                <input id="em-order-alert" name="order_alert_to" type="email" value="<?= e($overview['order_alert_to']) ?>" placeholder="orders@yourdomain.com" maxlength="190">
+                <small class="muted">Sent in the background through the same Resend connection. Turn on Send email above for this to work.</small>
+            </div>
+        </section>
+
         <div class="msg-head" style="margin-top:1.2rem">
             <div>
                 <h2 style="margin:0">Automatic emails</h2>

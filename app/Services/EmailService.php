@@ -131,6 +131,38 @@ final class EmailService
     }
 
     /**
+     * Email the shop's new-order alert address that an order was placed. True when sent, or when there is nothing to send
+     * (no alert address, email off). False when the provider refused it, so the queue tries again. Used by the queue worker.
+     */
+    public static function notifyAdminNewOrder(int $orderId): bool
+    {
+        $to = EmailSettings::orderAlertTo();
+        if ($to === '' || !self::ready()) {
+            return true;
+        }
+        $order = OrderService::find($orderId);
+        if ($order === null) {
+            return true;
+        }
+        $total = number_format((float) $order['total'], 2, '.', '');
+        $subject = 'New order ' . $order['order_no'] . ' (RM' . $total . ')';
+        $body = implode("\n", [
+            'New order ' . $order['order_no'] . ' from ' . $order['customer_name'] . '.',
+            '',
+            WhatsAppService::orderedItems($orderId),
+            '',
+            'Total: RM' . $total,
+            'Payment: ' . \App\Services\Payment\Payments::label((string) $order['payment_method']),
+            '',
+            'Open the order: ' . url('/admin/orders/' . $orderId),
+            '',
+            (string) config('app.name'),
+        ]);
+        $r = MailService::send($to, $subject, $body, 'admin_order', $orderId);
+        return $r['ok'];
+    }
+
+    /**
      * Unique people for an audience: members (active accounts) and/or customers (anyone who ordered, guests included).
      * @return array<int,array{email:string, name:string}>
      */
